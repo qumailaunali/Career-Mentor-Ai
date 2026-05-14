@@ -1,0 +1,24 @@
+Business frameworks for CareerAI users:
+
+Lean Canvas:
+- Problem
+- Customer Segments
+- Unique Value Proposition
+- Solution
+- Channels
+- Revenue Streams
+- Cost Structure
+- Key Metrics
+- Unfair Advantage
+
+SWOT template:
+- Strengths
+- Weaknesses
+- Opportunities
+- Threats
+
+Useful startup evaluation questions:
+- Is the problem frequent and painful enough to pay for?
+- Can the team reach customers cheaply in Pakistan?
+- What is the fastest validation experiment?
+- What assumptions could kill the business early?

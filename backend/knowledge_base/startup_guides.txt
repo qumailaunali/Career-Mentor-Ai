@@ -1,0 +1,8 @@
+Pakistan startup ecosystem overview:
+
+- Early-stage founders often validate demand through WhatsApp, Instagram, and local pilot programs before building full products.
+- Common startup support channels include incubators, accelerators, angel networks, and university entrepreneurship centers.
+- B2B startups in Pakistan often sell first to SMEs, clinics, schools, and service businesses with short sales cycles.
+- Payment collection usually depends on bank transfer, Easypaisa, JazzCash, cash-on-delivery, and invoice-based billing.
+- Successful pitches emphasize local traction, lean execution, and realistic unit economics.
+- Founders should account for hiring delays, payment friction, and customer trust-building in the local market.

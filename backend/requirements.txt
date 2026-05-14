@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+google-generativeai
+python-dotenv
+langchain
+langchain-google-genai
+langchain-community
+chromadb
+crewai
+pydantic
+cors
