@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -16,36 +16,8 @@ SYSTEM_PROMPT = (
 	"- practice_projects: specific projects to build each skill\n"
 	"- priority_order: which skills to learn first"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def analyze_skill_gaps(user_profile: dict, target_role: str, rag_context: str = "") -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		current_skills = user_profile.get("skills") or []
 		if isinstance(current_skills, str):
 			current_skills = [skill.strip() for skill in current_skills.split(",") if skill.strip()]
@@ -66,8 +38,7 @@ def analyze_skill_gaps(user_profile: dict, target_role: str, rag_context: str = 
 			f"Pakistan job requirements context:\n{rag_context}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT.format(target_role=target_role), user_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT.format(target_role=target_role), user_prompt)
 
 		output = {
 			"current_skills": result.get("current_skills", current_skills),

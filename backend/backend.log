@@ -1,0 +1,462 @@
+2026-05-14 14:38:06,169 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:38:06,185 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:38:06,185 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:38:06,185 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:38:06,185 - backend.api - INFO - RAG system initialized
+2026-05-14 14:38:06,185 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:38:06,185 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:38:17,894 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:38:17,894 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:38:17,894 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:38:17,894 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:38:17,894 - backend.api - INFO - RAG system initialized
+2026-05-14 14:38:17,894 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:38:17,894 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:38:49,750 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:38:49,751 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:38:49,751 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:38:49,751 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:38:49,751 - backend.api - INFO - RAG system initialized
+2026-05-14 14:38:49,751 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:38:49,751 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:38:53,140 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:38:53,140 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:38:53,140 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:38:53,140 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:38:53,140 - backend.api - INFO - RAG system initialized
+2026-05-14 14:38:53,140 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:38:53,140 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:38:54,046 - backend.api - INFO - Career analysis requested for Ahmed Hassan
+2026-05-14 14:38:54,047 - backend.api - INFO - Starting career pipeline for Ahmed Hassan
+2026-05-14 14:38:54,047 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:38:54,307 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:38:54,357 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:39:08,167 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:39:08,167 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:39:08,167 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:39:08,801 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:39:08,811 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:39:14,691 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:39:14,691 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:39:14,691 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:39:15,150 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:39:15,165 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:39:22,717 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:39:22,717 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:39:22,717 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:39:23,200 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:39:23,200 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:39:43,169 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:39:43,169 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:39:43,169 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:39:43,598 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:39:43,599 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:39:54,111 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:39:54,113 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:39:54,113 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:39:58,643 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:39:58,643 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:39:58,643 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:39:58,643 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:39:58,643 - backend.api - INFO - RAG system initialized
+2026-05-14 14:39:58,643 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:39:58,643 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:40:02,189 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:40:02,189 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:40:02,189 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:40:02,189 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:40:02,189 - backend.api - INFO - RAG system initialized
+2026-05-14 14:40:02,189 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:40:02,189 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:40:02,189 - backend.api - INFO - POST /chat
+2026-05-14 14:40:02,205 - backend.api - INFO - Chat message received: What should I improve first?...
+2026-05-14 14:40:06,306 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:40:06,314 - backend.api - INFO - Chat response generated (1092 chars)
+2026-05-14 14:41:05,372 - backend.api - INFO - CareerAI API Starting Up...
+2026-05-14 14:41:05,372 - backend.api - INFO - Environment variables loaded
+2026-05-14 14:41:05,372 - backend.api - INFO - OpenAI API key detected
+2026-05-14 14:41:05,372 - backend.api - INFO - SessionMemory initialized
+2026-05-14 14:41:05,372 - backend.api - INFO - RAG system initialized
+2026-05-14 14:41:05,372 - backend.api - INFO - CareerAI API Ready!
+2026-05-14 14:41:05,372 - backend.api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-14 14:41:33,576 - backend.api - INFO - GET /health
+2026-05-14 14:42:24,145 - backend.api - INFO - OPTIONS /analyze-career
+2026-05-14 14:42:24,160 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:42:24,166 - backend.api - INFO - Career analysis requested for Manal
+2026-05-14 14:42:24,172 - backend.api - INFO - Starting career pipeline for Manal
+2026-05-14 14:42:24,172 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:42:24,996 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:42:25,054 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:42:38,081 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:42:38,081 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:42:38,081 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:42:38,527 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:42:38,534 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:42:42,970 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:42:42,986 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:42:42,986 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:42:44,326 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:42:44,326 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:42:54,923 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:42:54,937 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:42:54,937 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:42:55,232 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:42:55,232 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:43:13,889 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:43:13,889 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:43:13,889 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:43:14,323 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:43:14,339 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:43:25,945 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:43:25,948 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:43:25,948 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:43:40,694 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:43:40,694 - backend.api - INFO - Career analysis requested for manal
+2026-05-14 14:43:40,694 - backend.api - INFO - Starting career pipeline for manal
+2026-05-14 14:43:40,694 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:43:41,140 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:43:41,146 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:43:53,314 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:43:53,316 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:43:53,316 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:43:53,639 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:43:53,639 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:43:58,830 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:43:58,830 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:43:58,830 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:43:59,244 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:43:59,245 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:44:09,304 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:44:09,305 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:44:09,305 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:44:09,607 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:44:09,607 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:44:25,737 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:44:25,876 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:44:25,876 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:44:26,286 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:44:26,286 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:44:35,302 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:44:35,302 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:44:35,302 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:44:35,302 - backend.api - INFO - GET /health
+2026-05-14 14:44:35,332 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:44:35,332 - backend.api - INFO - Career analysis requested for Ahmed Hassan
+2026-05-14 14:44:35,332 - backend.api - INFO - Starting career pipeline for Ahmed Hassan
+2026-05-14 14:44:35,332 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:44:35,986 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:44:35,992 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:44:53,526 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:44:53,529 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:44:53,529 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:44:54,053 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:44:54,053 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:44:59,194 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:44:59,194 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:44:59,194 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:44:59,512 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:44:59,512 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:45:08,159 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:45:08,159 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:45:08,159 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:45:08,776 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:45:08,783 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:45:30,179 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:45:30,194 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:45:30,195 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:45:30,779 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:45:30,783 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:45:40,149 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:45:40,149 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:45:40,160 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:45:40,182 - backend.api - INFO - POST /chat
+2026-05-14 14:45:40,182 - backend.api - INFO - Chat message received: What should I improve first?...
+2026-05-14 14:45:45,165 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:45:45,166 - backend.api - INFO - Chat response generated (1386 chars)
+2026-05-14 14:45:45,382 - backend.api - INFO - GET /health
+2026-05-14 14:45:45,566 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:45:45,566 - backend.api - INFO - Career analysis requested for Ahmed Hassan
+2026-05-14 14:45:45,566 - backend.api - INFO - Starting career pipeline for Ahmed Hassan
+2026-05-14 14:45:45,566 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:45:45,566 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:46:04,068 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:04,068 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:46:04,068 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:46:04,068 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:46:08,731 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:08,731 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:46:08,734 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:46:08,734 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:46:17,581 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:17,581 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:46:17,581 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:46:17,581 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:46:35,218 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:35,218 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:46:35,218 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:46:35,218 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:46:43,605 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:43,605 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:46:43,605 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:46:43,605 - backend.api - INFO - GET /health
+2026-05-14 14:46:43,770 - backend.api - INFO - POST /chat
+2026-05-14 14:46:43,771 - backend.api - INFO - Chat message received: What should I improve first?...
+2026-05-14 14:46:55,500 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:46:55,500 - backend.api - INFO - Chat response generated (1473 chars)
+2026-05-14 14:46:55,500 - backend.api - INFO - GET /health
+2026-05-14 14:47:16,343 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:47:16,344 - backend.api - INFO - Career analysis requested for Ahmed Hassan
+2026-05-14 14:47:16,344 - backend.api - INFO - Starting career pipeline for Ahmed Hassan
+2026-05-14 14:47:16,344 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:47:16,344 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:47:37,794 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:47:37,811 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:47:37,811 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:47:37,811 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:47:45,239 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:47:45,241 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:47:45,241 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:47:45,241 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:47:54,577 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:47:54,579 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:47:54,580 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:47:54,580 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:48:11,876 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:11,876 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:48:11,876 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:48:11,876 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:48:19,231 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:19,231 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:48:19,231 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:48:19,251 - backend.api - INFO - GET /health
+2026-05-14 14:48:19,255 - backend.api - INFO - POST /chat
+2026-05-14 14:48:19,255 - backend.api - INFO - Chat message received: What should I improve first?...
+2026-05-14 14:48:24,233 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:24,234 - backend.api - INFO - Chat response generated (1567 chars)
+2026-05-14 14:48:24,236 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:48:24,246 - backend.api - INFO - Career analysis requested for Ahmed Hassan
+2026-05-14 14:48:24,246 - backend.api - INFO - Starting career pipeline for Ahmed Hassan
+2026-05-14 14:48:24,246 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:48:24,247 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:48:35,076 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:35,076 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:48:35,076 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:48:35,076 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:48:39,859 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:39,871 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:48:39,871 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:48:39,871 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:48:47,441 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:48:47,441 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:48:47,441 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:48:47,441 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:49:05,776 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:49:05,776 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:49:05,776 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:49:05,776 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:49:14,326 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:49:14,326 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:49:14,326 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:49:14,348 - backend.api - INFO - POST /chat
+2026-05-14 14:49:14,348 - backend.api - INFO - Chat message received: What should I improve first?...
+2026-05-14 14:49:19,559 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:49:19,561 - backend.api - INFO - Chat response generated (1738 chars)
+2026-05-14 14:49:53,854 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:49:53,854 - backend.api - INFO - Career analysis requested for qumail
+2026-05-14 14:49:53,868 - backend.api - INFO - Starting career pipeline for qumail
+2026-05-14 14:49:53,868 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:49:53,868 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:50:08,176 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:50:08,250 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:50:08,250 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:50:08,250 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:50:12,521 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:50:12,521 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:50:12,521 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:50:12,521 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:50:20,049 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:50:20,051 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:50:20,051 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:50:20,051 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:50:42,552 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:50:42,552 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:50:42,552 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:50:42,552 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:50:49,541 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:50:49,541 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:50:49,541 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:53:57,568 - backend.api - INFO - OPTIONS /analyze-career
+2026-05-14 14:53:57,585 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:53:57,596 - backend.api - INFO - Career analysis requested for qumail
+2026-05-14 14:53:57,596 - backend.api - INFO - Starting career pipeline for qumail
+2026-05-14 14:53:57,596 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:53:57,596 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:54:09,285 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:54:09,286 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:54:09,286 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:54:09,286 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:54:14,810 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:54:14,810 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:54:14,810 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:54:14,810 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:54:23,075 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:54:23,075 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:54:23,075 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:54:23,075 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:54:42,925 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:54:42,925 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:54:42,925 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:54:42,925 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:54:50,258 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:54:50,358 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:54:50,358 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:56:05,271 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:56:17,913 - backend.api - INFO - POST /analyze-career
+2026-05-14 14:56:17,913 - backend.api - INFO - Career analysis requested for Test User
+2026-05-14 14:56:17,913 - backend.api - INFO - Starting career pipeline for Test User
+2026-05-14 14:56:17,913 - backend.api - INFO - Running CV Builder agent
+2026-05-14 14:56:18,329 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:56:18,344 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 14:56:32,957 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:56:32,958 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 14:56:32,958 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 14:56:33,428 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:56:33,430 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 14:56:37,650 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:56:37,650 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 14:56:37,660 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 14:56:37,949 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:56:37,950 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 14:56:50,151 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:56:50,161 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 14:56:50,161 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 14:56:50,563 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:56:50,568 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 14:57:09,745 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:57:09,747 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 14:57:09,747 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 14:57:10,084 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:57:10,094 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 14:57:22,458 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:57:22,459 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 14:57:22,459 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 14:57:22,459 - backend.api - INFO - OPTIONS /chat
+2026-05-14 14:57:22,468 - backend.api - INFO - POST /chat
+2026-05-14 14:57:22,469 - backend.api - INFO - Chat message received: hello...
+2026-05-14 14:57:24,396 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:57:24,396 - backend.api - INFO - Chat response generated (307 chars)
+2026-05-14 14:59:25,893 - backend.api - INFO - OPTIONS /analyze-startup
+2026-05-14 14:59:25,898 - backend.api - INFO - POST /analyze-startup
+2026-05-14 14:59:25,898 - backend.api - INFO - Startup analysis requested for Qumail
+2026-05-14 14:59:25,926 - backend.api - INFO - Starting startup pipeline for Qumail
+2026-05-14 14:59:25,928 - backend.api - INFO - Running Idea Validator agent
+2026-05-14 14:59:26,607 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:59:26,610 - backend.api - INFO - Calling Idea Validator agent
+2026-05-14 14:59:35,512 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:59:35,512 - backend.api - INFO - Idea Validator agent completed successfully
+2026-05-14 14:59:35,512 - backend.api - INFO - Running Market Researcher agent
+2026-05-14 14:59:35,832 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:59:35,832 - backend.api - INFO - Calling Market Researcher agent
+2026-05-14 14:59:42,938 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:59:42,938 - backend.api - INFO - Market Researcher agent completed successfully
+2026-05-14 14:59:42,938 - backend.api - INFO - Running Financial Modeler agent
+2026-05-14 14:59:43,242 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:59:43,256 - backend.api - INFO - Calling Financial Modeler agent
+2026-05-14 14:59:50,097 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:59:50,097 - backend.api - INFO - Financial Modeler agent completed successfully
+2026-05-14 14:59:50,097 - backend.api - INFO - Running Pitch Writer agent
+2026-05-14 14:59:50,537 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:59:50,537 - backend.api - INFO - Calling Pitch Writer agent
+2026-05-14 14:59:58,763 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 14:59:58,763 - backend.api - INFO - Pitch Writer agent completed successfully
+2026-05-14 14:59:58,763 - backend.api - INFO - Running Startup Roadmap agent
+2026-05-14 14:59:59,275 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 14:59:59,278 - backend.api - INFO - Calling Startup Roadmap agent
+2026-05-14 15:00:28,740 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:00:28,740 - backend.api - INFO - Startup Roadmap agent completed successfully
+2026-05-14 15:00:28,740 - backend.api - INFO - Startup pipeline completed successfully
+2026-05-14 15:02:04,502 - backend.api - INFO - OPTIONS /analyze-startup
+2026-05-14 15:02:04,529 - backend.api - INFO - POST /analyze-startup
+2026-05-14 15:02:04,532 - backend.api - INFO - Startup analysis requested for Qumail
+2026-05-14 15:02:04,534 - backend.api - INFO - Starting startup pipeline for Qumail
+2026-05-14 15:02:04,534 - backend.api - INFO - Running Idea Validator agent
+2026-05-14 15:02:04,535 - backend.api - INFO - Calling Idea Validator agent
+2026-05-14 15:02:14,194 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:02:14,194 - backend.api - INFO - Idea Validator agent completed successfully
+2026-05-14 15:02:14,194 - backend.api - INFO - Running Market Researcher agent
+2026-05-14 15:02:14,194 - backend.api - INFO - Calling Market Researcher agent
+2026-05-14 15:02:22,829 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:02:22,829 - backend.api - INFO - Market Researcher agent completed successfully
+2026-05-14 15:02:22,829 - backend.api - INFO - Running Financial Modeler agent
+2026-05-14 15:02:22,829 - backend.api - INFO - Calling Financial Modeler agent
+2026-05-14 15:02:33,503 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:02:33,503 - backend.api - INFO - Financial Modeler agent completed successfully
+2026-05-14 15:02:33,503 - backend.api - INFO - Running Pitch Writer agent
+2026-05-14 15:02:33,503 - backend.api - INFO - Calling Pitch Writer agent
+2026-05-14 15:02:41,366 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:02:41,366 - backend.api - INFO - Pitch Writer agent completed successfully
+2026-05-14 15:02:41,366 - backend.api - INFO - Running Startup Roadmap agent
+2026-05-14 15:02:41,366 - backend.api - INFO - Calling Startup Roadmap agent
+2026-05-14 15:03:08,727 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:03:08,727 - backend.api - INFO - Startup Roadmap agent completed successfully
+2026-05-14 15:03:08,727 - backend.api - INFO - Startup pipeline completed successfully
+2026-05-14 15:03:08,743 - backend.api - INFO - POST /analyze-career
+2026-05-14 15:05:46,643 - backend.api - INFO - POST /analyze-startup
+2026-05-14 15:05:46,643 - backend.api - INFO - Startup analysis requested for QUMAIL
+2026-05-14 15:05:46,643 - backend.api - INFO - Starting startup pipeline for QUMAIL
+2026-05-14 15:05:46,643 - backend.api - INFO - Running Idea Validator agent
+2026-05-14 15:05:46,643 - backend.api - INFO - Calling Idea Validator agent
+2026-05-14 15:05:57,830 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:05:57,830 - backend.api - INFO - Idea Validator agent completed successfully
+2026-05-14 15:05:57,830 - backend.api - INFO - Running Market Researcher agent
+2026-05-14 15:05:57,830 - backend.api - INFO - Calling Market Researcher agent
+2026-05-14 15:06:06,109 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:06:06,118 - backend.api - INFO - Market Researcher agent completed successfully
+2026-05-14 15:06:06,118 - backend.api - INFO - Running Financial Modeler agent
+2026-05-14 15:06:06,118 - backend.api - INFO - Calling Financial Modeler agent
+2026-05-14 15:06:18,295 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:06:18,295 - backend.api - INFO - Financial Modeler agent completed successfully
+2026-05-14 15:06:18,295 - backend.api - INFO - Running Pitch Writer agent
+2026-05-14 15:06:18,295 - backend.api - INFO - Calling Pitch Writer agent
+2026-05-14 15:06:28,509 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:06:28,512 - backend.api - INFO - Pitch Writer agent completed successfully
+2026-05-14 15:06:28,513 - backend.api - INFO - Running Startup Roadmap agent
+2026-05-14 15:06:28,514 - backend.api - INFO - Calling Startup Roadmap agent
+2026-05-14 15:06:55,082 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:06:55,290 - backend.api - INFO - Startup Roadmap agent completed successfully
+2026-05-14 15:06:55,290 - backend.api - INFO - Startup pipeline completed successfully
+2026-05-14 15:10:14,278 - backend.api - INFO - OPTIONS /analyze-career
+2026-05-14 15:10:14,296 - backend.api - INFO - POST /analyze-career
+2026-05-14 15:10:14,303 - backend.api - INFO - Career analysis requested for Manal Mustafa
+2026-05-14 15:10:14,303 - backend.api - INFO - Starting career pipeline for Manal Mustafa
+2026-05-14 15:10:14,303 - backend.api - INFO - Running CV Builder agent
+2026-05-14 15:10:15,325 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 15:10:15,325 - backend.api - INFO - Calling CV Builder agent
+2026-05-14 15:10:30,890 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:10:30,892 - backend.api - INFO - CV Builder agent completed successfully
+2026-05-14 15:10:30,892 - backend.api - INFO - Running Mock Interviewer agent
+2026-05-14 15:10:31,280 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 15:10:31,286 - backend.api - INFO - Calling Mock Interviewer agent
+2026-05-14 15:10:36,070 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:10:36,070 - backend.api - INFO - Mock Interviewer agent completed successfully
+2026-05-14 15:10:36,070 - backend.api - INFO - Running Skill Gap Analyzer agent
+2026-05-14 15:10:36,806 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 15:10:36,812 - backend.api - INFO - Calling Skill Gap Analyzer agent
+2026-05-14 15:10:49,696 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:10:49,696 - backend.api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-14 15:10:49,696 - backend.api - INFO - Running Career Roadmap agent
+2026-05-14 15:10:50,023 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 15:10:50,031 - backend.api - INFO - Calling Career Roadmap agent
+2026-05-14 15:11:07,675 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:11:07,675 - backend.api - INFO - Career Roadmap agent completed successfully
+2026-05-14 15:11:07,682 - backend.api - INFO - Running LinkedIn Optimizer agent
+2026-05-14 15:11:08,134 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-14 15:11:08,146 - backend.api - INFO - Calling LinkedIn Optimizer agent
+2026-05-14 15:11:15,763 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:11:15,764 - backend.api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-14 15:11:15,765 - backend.api - INFO - Career pipeline completed successfully
+2026-05-14 15:12:09,513 - backend.api - INFO - OPTIONS /chat
+2026-05-14 15:12:09,530 - backend.api - INFO - POST /chat
+2026-05-14 15:12:09,530 - backend.api - INFO - Chat message received: what should be my next immediate steps...
+2026-05-14 15:12:15,819 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-14 15:12:15,834 - backend.api - INFO - Chat response generated (1752 chars)

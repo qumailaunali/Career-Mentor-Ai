@@ -1,13 +1,14 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-if GEMINI_API_KEY:
-    print("CareerAI initialized successfully.")
+if OPENAI_API_KEY:
+    print("CareerAI initialized successfully with OpenAI.")
 else:
-    raise EnvironmentError("GEMINI_API_KEY is missing.")
+    raise EnvironmentError("OPENAI_API_KEY is missing.")

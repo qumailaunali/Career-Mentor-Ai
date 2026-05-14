@@ -2,7 +2,7 @@ import hashlib
 import json
 import time
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 from backend.memory_system import session
 
@@ -17,36 +17,8 @@ SYSTEM_PROMPT = (
 	"- next_steps: what to do next\n\n"
 	"Be confident. If unclear, make your best judgment."
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def orchestrate_user_journey(user_input: dict) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		profile_payload = {
 			"name": user_input.get("name"),
 			"skills": user_input.get("skills"),
@@ -60,13 +32,7 @@ def orchestrate_user_journey(user_input: dict) -> dict:
 			if value is not None:
 				session.update_field(field_name, value)
 
-		response = model.generate_content(
-			[
-				SYSTEM_PROMPT,
-				json.dumps(profile_payload),
-			]
-		)
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT, json.dumps(profile_payload))
 		track = str(result.get("track", "career")).strip().lower()
 		if track not in {"career", "startup"}:
 			track = "career"

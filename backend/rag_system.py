@@ -4,10 +4,11 @@ from pathlib import Path
 from functools import lru_cache
 
 from dotenv import load_dotenv
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
-from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+
+from backend.ai_utils import OpenAIEmbeddingsAdapter, generate_text
 
 
 load_dotenv()
@@ -22,19 +23,19 @@ class CareerAIRAG:
 		if not persist_path.is_absolute():
 			persist_path = (self.base_path / persist_path).resolve()
 		self.persist_directory = str(persist_path)
-		self.embeddings = embeddings or GoogleGenerativeAIEmbeddings(model="models/embedding-001")
 		self.text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 		self.vector_store = None
 		self._context_cache = {}  # Cache for retrieved contexts
 
 		try:
+			self.embeddings = embeddings or OpenAIEmbeddingsAdapter()
 			documents = self.load_knowledge_base()
 			if documents:
 				chunks = self.split_documents(documents)
 				self.vector_store = self.create_vector_store(chunks)
 				logger.info("✅ Vector store initialized with %d documents", len(documents))
 			else:
-				logger.warning("⚠️ No knowledge base documents found - RAG will use Gemini fallback")
+				logger.warning("⚠️ No knowledge base documents found - RAG will use OpenAI fallback")
 		except Exception as e:
 			logger.error("❌ Error initializing RAG system: %s", str(e))
 			self.vector_store = None
@@ -101,7 +102,7 @@ class CareerAIRAG:
 			return None
 
 	def retrieve_context(self, query: str, k: int = 4):
-		"""Retrieve context with caching and fallback to Gemini knowledge"""
+		"""Retrieve context with caching and fallback to OpenAI knowledge"""
 		try:
 			# Check cache first
 			cache_key = f"{query}:{k}"
@@ -111,8 +112,8 @@ class CareerAIRAG:
 
 			# Try vector store retrieval
 			if self.vector_store is None:
-				logger.warning("⚠️ Vector store not available, using Gemini fallback")
-				return self._gemini_knowledge_fallback(query)
+				logger.warning("⚠️ Vector store not available, using OpenAI fallback")
+				return self._openai_knowledge_fallback(query)
 
 			try:
 				documents = self.vector_store.similarity_search(query, k=k)
@@ -123,17 +124,17 @@ class CareerAIRAG:
 				logger.debug("✅ Retrieved %d context chunks for query: %s", len(results), query[:50])
 				return results
 			except Exception as e:
-				logger.warning("⚠️ Vector store search failed: %s, using Gemini fallback", str(e))
-				return self._gemini_knowledge_fallback(query)
+				logger.warning("⚠️ Vector store search failed: %s, using OpenAI fallback", str(e))
+				return self._openai_knowledge_fallback(query)
 
 		except Exception as e:
 			logger.error("❌ Error retrieving context: %s", str(e))
 			return []
 
-	def _gemini_knowledge_fallback(self, query: str):
-		"""Fallback to use Gemini's knowledge when RAG unavailable"""
-		logger.info("🔄 Using Gemini knowledge fallback for: %s", query[:50])
-		return [f"[Fallback] Using Gemini AI knowledge for: {query}"]
+	def _openai_knowledge_fallback(self, query: str):
+		"""Fallback when RAG retrieval is unavailable"""
+		logger.info("🔄 Using OpenAI fallback for: %s", query[:50])
+		return [f"[Fallback] Using OpenAI AI knowledge for: {query}"]
 
 	def get_pakistan_startup_context(self, query: str, k: int = 4):
 		try:
@@ -144,17 +145,8 @@ class CareerAIRAG:
 			return []
 
 	def generate_rag_response(self, query: str):
-		"""Generate response using RAG + Gemini fallback"""
+		"""Generate response using RAG + OpenAI"""
 		try:
-			from dotenv import load_dotenv
-			import os
-
-			load_dotenv()
-			api_key = os.getenv("GEMINI_API_KEY")
-			if not api_key:
-				logger.error("❌ GEMINI_API_KEY is missing")
-				raise EnvironmentError("GEMINI_API_KEY is missing.")
-
 			context_chunks = self.retrieve_context(query)
 			context_text = "\n\n".join(context_chunks) if context_chunks else "No specific knowledge base found, using general knowledge."
 			prompt = (
@@ -165,10 +157,9 @@ class CareerAIRAG:
 				f"User query:\n{query}"
 			)
 
-			model = ChatGoogleGenerativeAI(model="gemini-1.5-flash", google_api_key=api_key)
-			response = model.invoke(prompt)
+			response = generate_text("You are CareerAI, an intelligent mentor for Pakistani careers and startups.", prompt)
 			logger.info("✅ RAG response generated successfully")
-			return response.content if hasattr(response, "content") else str(response)
+			return response
 		except Exception as e:
 			logger.error("❌ Error generating RAG response: %s", str(e))
 			raise

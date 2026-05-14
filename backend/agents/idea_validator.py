@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -19,36 +19,8 @@ SYSTEM_PROMPT = (
 	"- similar_startups: list of 2-3 existing competitors\n"
 	"- validation_verdict: pass/needs_work/unlikely"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def validate_startup_idea(user_input: dict, rag_context: str) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		idea_payload = {
 			"startup_idea": user_input.get("startup_idea"),
 			"target_users": user_input.get("target_users"),
@@ -63,8 +35,7 @@ def validate_startup_idea(user_input: dict, rag_context: str) -> dict:
 			f"Pakistan startup ecosystem context:\n{rag_context}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT, user_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT, user_prompt)
 
 		output = {
 			"idea_summary": result.get("idea_summary", ""),

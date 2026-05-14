@@ -14,9 +14,9 @@ if not exist .env (
     echo ERROR: .env file not found!
     echo.
     echo Please create backend/.env with:
-    echo   GEMINI_API_KEY=your_api_key_here
+    echo   OPENAI_API_KEY=your_api_key_here
     echo.
-    echo Get your API key from: https://ai.google.dev
+    echo Get your API key from: https://platform.openai.com/api-keys
     pause
     exit /b 1
 )

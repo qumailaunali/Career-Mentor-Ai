@@ -1,6 +1,6 @@
 """
 CareerAI Backend API - Full Integration
-Integrates all agents, RAG, memory, and Gemini for comprehensive AI mentorship
+Integrates all agents, RAG, memory, and OpenAI for comprehensive AI mentorship
 """
 
 import time
@@ -10,13 +10,18 @@ from datetime import datetime
 from typing import List, Dict, Any, Optional
 from pathlib import Path
 
-import google.generativeai as genai
+# Load environment variables first, before other imports
+from dotenv import load_dotenv
+env_path = Path(__file__).parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from dotenv import load_dotenv
 from os import getenv
+
+from backend.ai_utils import generate_text
 
 # Import all agent modules
 from backend.agents.financial_modeler import model_startup_finances
@@ -84,32 +89,31 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_event():
 	"""Initialize all systems on startup"""
-	logger.info("🚀 CareerAI API Starting Up...")
+	logger.info("CareerAI API Starting Up...")
 	
 	try:
 		# Load environment variables
-		load_dotenv()
-		gemini_api_key = getenv("GEMINI_API_KEY")
-		if not gemini_api_key:
-			raise EnvironmentError("GEMINI_API_KEY not found in .env file")
+		load_dotenv(dotenv_path=env_path)
+		openai_api_key = getenv("OPENAI_API_KEY")
+		if not openai_api_key:
+			raise EnvironmentError("OPENAI_API_KEY not found in .env file")
 		
-		logger.info("✅ Environment variables loaded")
+		logger.info("Environment variables loaded")
 		
-		# Initialize Gemini
-		genai.configure(api_key=gemini_api_key)
-		logger.info("✅ Gemini AI initialized")
+		# OpenAI client is initialized lazily inside the helper
+		logger.info("OpenAI API key detected")
 		
 		# Initialize SessionMemory
-		logger.info("✅ SessionMemory initialized")
+		logger.info("SessionMemory initialized")
 		
 		# Initialize RAG system
-		logger.info("✅ RAG system initialized")
+		logger.info("RAG system initialized")
 		
-		logger.info("🎉 CareerAI API Ready!")
-		logger.info("📊 Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health")
+		logger.info("CareerAI API Ready!")
+		logger.info("Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health")
 		
 	except Exception as e:
-		logger.error(f"❌ Startup failed: {str(e)}")
+		logger.error(f"Startup failed: {str(e)}")
 		raise
 
 # ============================================================================
@@ -155,7 +159,7 @@ async def log_requests(request: Request, call_next):
 	"""Log all requests with timing information"""
 	start_time = time.time()
 	
-	logger.info(f"📥 {request.method} {request.url.path}")
+	logger.info(f"{request.method} {request.url.path}")
 	
 	response = await call_next(request)
 	
@@ -171,12 +175,12 @@ async def log_requests(request: Request, call_next):
 def _safe_agent_call(agent_func, agent_name: str, *args, **kwargs):
 	"""Safely call an agent with fallback defaults"""
 	try:
-		logger.info(f"🤖 Calling {agent_name} agent")
+		logger.info(f"Calling {agent_name} agent")
 		result = agent_func(*args, **kwargs)
-		logger.info(f"✅ {agent_name} agent completed successfully")
+		logger.info(f"{agent_name} agent completed successfully")
 		return result
 	except Exception as e:
-		logger.error(f"❌ {agent_name} agent failed: {str(e)}", exc_info=True)
+		logger.error(f"{agent_name} agent failed: {str(e)}", exc_info=True)
 		# Return graceful fallback
 		return {
 			"error": f"Agent failed: {str(e)}",
@@ -215,67 +219,67 @@ def _set_profile_and_track(profile: dict, track: str):
 
 def _build_career_pipeline(user_profile: dict) -> Dict[str, Any]:
 	"""Run career analysis pipeline with all agents"""
-	logger.info(f"🎯 Starting career pipeline for {user_profile.get('name')}")
+	logger.info(f"Starting career pipeline for {user_profile.get('name')}")
 	
 	try:
 		# CV Builder
 		try:
-			logger.info("📄 Running CV Builder agent")
+			logger.info("Running CV Builder agent")
 			career_market_query = f"Pakistan job market {user_profile.get('target_role')}"
 			cv_context = rag.retrieve_context(career_market_query)
 			cv_rag_context = "\n\n".join(cv_context)
 			cv_output = _safe_agent_call(build_cv, "CV Builder", user_profile, cv_rag_context)
 			session.save_career_output("cv_builder", cv_output)
 		except Exception as e:
-			logger.error(f"❌ CV Builder failed: {str(e)}", exc_info=True)
+			logger.error(f"CV Builder failed: {str(e)}", exc_info=True)
 			cv_output = {"error": str(e), "fallback": True}
 			session.save_career_output("cv_builder", cv_output)
 
 		# Mock Interviewer
 		try:
-			logger.info("💼 Running Mock Interviewer agent")
+			logger.info("Running Mock Interviewer agent")
 			interview_context = rag.retrieve_context(f"Pakistan interview questions {user_profile.get('target_role')}")
 			interview_rag_context = "\n\n".join(interview_context)
 			interview_output = _safe_agent_call(conduct_mock_interview, "Mock Interviewer", user_profile, cv_output, interview_rag_context)
 			session.save_career_output("mock_interviewer", interview_output)
 		except Exception as e:
-			logger.error(f"❌ Mock Interviewer failed: {str(e)}", exc_info=True)
+			logger.error(f"Mock Interviewer failed: {str(e)}", exc_info=True)
 			interview_output = {"error": str(e), "fallback": True}
 			session.save_career_output("mock_interviewer", interview_output)
 
 		# Skill Gap Analyzer
 		try:
-			logger.info("📊 Running Skill Gap Analyzer agent")
+			logger.info("Running Skill Gap Analyzer agent")
 			skill_gap_context = rag.retrieve_context(f"Pakistan job requirements {user_profile.get('target_role')}")
 			skill_gap_rag_context = "\n\n".join(skill_gap_context)
 			skill_gap_output = _safe_agent_call(analyze_skill_gaps, "Skill Gap Analyzer", user_profile, user_profile.get("target_role"), skill_gap_rag_context)
 			session.save_career_output("skill_gap_analyzer", skill_gap_output)
 		except Exception as e:
-			logger.error(f"❌ Skill Gap Analyzer failed: {str(e)}", exc_info=True)
+			logger.error(f"Skill Gap Analyzer failed: {str(e)}", exc_info=True)
 			skill_gap_output = {"error": str(e), "fallback": True}
 			session.save_career_output("skill_gap_analyzer", skill_gap_output)
 
 		# Career Roadmap
 		try:
-			logger.info("🗺️ Running Career Roadmap agent")
+			logger.info("Running Career Roadmap agent")
 			roadmap_context = rag.retrieve_context(f"Pakistan career roadmap {user_profile.get('target_role')}")
 			roadmap_rag_context = "\n\n".join(roadmap_context)
 			roadmap_output = _safe_agent_call(generate_career_roadmap, "Career Roadmap", user_profile, skill_gap_output, 90, roadmap_rag_context)
 			session.save_career_output("career_roadmap", roadmap_output)
 		except Exception as e:
-			logger.error(f"❌ Career Roadmap failed: {str(e)}", exc_info=True)
+			logger.error(f"Career Roadmap failed: {str(e)}", exc_info=True)
 			roadmap_output = {"error": str(e), "fallback": True}
 			session.save_career_output("career_roadmap", roadmap_output)
 
 		# LinkedIn Optimizer
 		try:
-			logger.info("🔗 Running LinkedIn Optimizer agent")
+			logger.info("Running LinkedIn Optimizer agent")
 			linkedin_context = rag.retrieve_context(f"Pakistan recruiter LinkedIn {user_profile.get('target_role')}")
 			linkedin_rag_context = "\n\n".join(linkedin_context)
 			linkedin_output = _safe_agent_call(optimize_linkedin, "LinkedIn Optimizer", user_profile, cv_output, linkedin_rag_context)
 			session.save_career_output("linkedin_optimizer", linkedin_output)
 		except Exception as e:
-			logger.error(f"❌ LinkedIn Optimizer failed: {str(e)}", exc_info=True)
+			logger.error(f"LinkedIn Optimizer failed: {str(e)}", exc_info=True)
 			linkedin_output = {"error": str(e), "fallback": True}
 			session.save_career_output("linkedin_optimizer", linkedin_output)
 
@@ -292,7 +296,7 @@ def _build_career_pipeline(user_profile: dict) -> Dict[str, Any]:
 				"Start applying with the LinkedIn updates",
 			]
 
-		logger.info("✅ Career pipeline completed successfully")
+		logger.info("Career pipeline completed successfully")
 
 		return {
 			"track": "career",
@@ -306,67 +310,67 @@ def _build_career_pipeline(user_profile: dict) -> Dict[str, Any]:
 		}
 
 	except Exception as e:
-		logger.error(f"❌ Career pipeline error: {str(e)}", exc_info=True)
+		logger.error(f"Career pipeline error: {str(e)}", exc_info=True)
 		raise
 
 
 def _build_startup_pipeline(startup_profile: dict) -> Dict[str, Any]:
 	"""Run startup analysis pipeline with all agents"""
-	logger.info(f"🚀 Starting startup pipeline for {startup_profile.get('name')}")
+	logger.info(f"Starting startup pipeline for {startup_profile.get('name')}")
 	
 	try:
 		# Idea Validator
 		try:
-			logger.info("💡 Running Idea Validator agent")
+			logger.info("Running Idea Validator agent")
 			validation_context = "\n\n".join(rag.get_pakistan_startup_context("market validation"))
 			idea_validation = _safe_agent_call(validate_startup_idea, "Idea Validator", startup_profile, validation_context)
 			session.save_startup_output("idea_validator", idea_validation)
 		except Exception as e:
-			logger.error(f"❌ Idea Validator failed: {str(e)}", exc_info=True)
+			logger.error(f"Idea Validator failed: {str(e)}", exc_info=True)
 			idea_validation = {"error": str(e), "fallback": True}
 			session.save_startup_output("idea_validator", idea_validation)
 
 		# Market Researcher
 		try:
-			logger.info("📈 Running Market Researcher agent")
+			logger.info("Running Market Researcher agent")
 			market_context = "\n\n".join(rag.get_pakistan_startup_context("market sizing and competitors"))
 			market_research_output = _safe_agent_call(research_market, "Market Researcher", startup_profile, market_context)
 			session.save_startup_output("market_researcher", market_research_output)
 		except Exception as e:
-			logger.error(f"❌ Market Researcher failed: {str(e)}", exc_info=True)
+			logger.error(f"Market Researcher failed: {str(e)}", exc_info=True)
 			market_research_output = {"error": str(e), "fallback": True}
 			session.save_startup_output("market_researcher", market_research_output)
 
 		# Financial Modeler
 		try:
-			logger.info("💰 Running Financial Modeler agent")
+			logger.info("Running Financial Modeler agent")
 			financial_context = "\n\n".join(rag.get_pakistan_startup_context("startup costs and burn rate"))
 			financial_model_output = _safe_agent_call(model_startup_finances, "Financial Modeler", startup_profile, market_research_output, financial_context)
 			session.save_startup_output("financial_modeler", financial_model_output)
 		except Exception as e:
-			logger.error(f"❌ Financial Modeler failed: {str(e)}", exc_info=True)
+			logger.error(f"Financial Modeler failed: {str(e)}", exc_info=True)
 			financial_model_output = {"error": str(e), "fallback": True}
 			session.save_startup_output("financial_modeler", financial_model_output)
 
 		# Pitch Writer
 		try:
-			logger.info("🎤 Running Pitch Writer agent")
+			logger.info("Running Pitch Writer agent")
 			pitch_context = "\n\n".join(rag.get_pakistan_startup_context("successful investor pitch"))
 			investor_pitch_output = _safe_agent_call(write_investor_pitch, "Pitch Writer", startup_profile, financial_model_output, pitch_context)
 			session.save_startup_output("pitch_writer", investor_pitch_output)
 		except Exception as e:
-			logger.error(f"❌ Pitch Writer failed: {str(e)}", exc_info=True)
+			logger.error(f"Pitch Writer failed: {str(e)}", exc_info=True)
 			investor_pitch_output = {"error": str(e), "fallback": True}
 			session.save_startup_output("pitch_writer", investor_pitch_output)
 
 		# Startup Roadmap
 		try:
-			logger.info("📅 Running Startup Roadmap agent")
+			logger.info("Running Startup Roadmap agent")
 			roadmap_context = "\n\n".join(rag.get_pakistan_startup_context("startup execution roadmap"))
 			startup_roadmap_output = _safe_agent_call(generate_startup_roadmap, "Startup Roadmap", startup_profile, financial_model_output, 12)
 			session.save_startup_output("startup_roadmap", startup_roadmap_output)
 		except Exception as e:
-			logger.error(f"❌ Startup Roadmap failed: {str(e)}", exc_info=True)
+			logger.error(f"Startup Roadmap failed: {str(e)}", exc_info=True)
 			startup_roadmap_output = {"error": str(e), "fallback": True}
 			session.save_startup_output("startup_roadmap", startup_roadmap_output)
 
@@ -384,7 +388,7 @@ def _build_startup_pipeline(startup_profile: dict) -> Dict[str, Any]:
 				"Build the launch checklist",
 			]
 
-		logger.info("✅ Startup pipeline completed successfully")
+		logger.info("Startup pipeline completed successfully")
 
 		return {
 			"track": "startup",
@@ -398,7 +402,7 @@ def _build_startup_pipeline(startup_profile: dict) -> Dict[str, Any]:
 		}
 
 	except Exception as e:
-		logger.error(f"❌ Startup pipeline error: {str(e)}", exc_info=True)
+		logger.error(f"Startup pipeline error: {str(e)}", exc_info=True)
 		raise
 
 # ============================================================================
@@ -428,7 +432,7 @@ async def analyze_career(request: CareerAnalysisRequest):
 	start_time = time.time()
 	
 	try:
-		logger.info(f"🎯 Career analysis requested for {request.name}")
+		logger.info(f"Career analysis requested for {request.name}")
 		
 		# Validate experience level
 		if request.experience_level not in {"junior", "mid", "senior"}:
@@ -457,7 +461,7 @@ async def analyze_career(request: CareerAnalysisRequest):
 	except HTTPException:
 		raise
 	except Exception as e:
-		logger.error(f"❌ Career analysis error: {str(e)}", exc_info=True)
+		logger.error(f"Career analysis error: {str(e)}", exc_info=True)
 		processing_time = int((time.time() - start_time) * 1000)
 		
 		return _create_response(
@@ -478,7 +482,7 @@ async def analyze_startup(request: StartupAnalysisRequest):
 	start_time = time.time()
 	
 	try:
-		logger.info(f"🚀 Startup analysis requested for {request.name}")
+		logger.info(f"Startup analysis requested for {request.name}")
 		
 		# Validate budget level
 		if request.budget_level not in {"low", "medium", "high"}:
@@ -507,7 +511,7 @@ async def analyze_startup(request: StartupAnalysisRequest):
 	except HTTPException:
 		raise
 	except Exception as e:
-		logger.error(f"❌ Startup analysis error: {str(e)}", exc_info=True)
+		logger.error(f"Startup analysis error: {str(e)}", exc_info=True)
 		processing_time = int((time.time() - start_time) * 1000)
 		
 		return _create_response(
@@ -534,7 +538,7 @@ async def chat(request: ChatRequest):
 			logger.warning("Empty message received")
 			raise HTTPException(status_code=400, detail="Message cannot be empty")
 
-		logger.info(f"💬 Chat message received: {user_message[:50]}...")
+		logger.info(f"Chat message received: {user_message[:50]}...")
 
 		# Get user context
 		profile = session.user_profile.get_all()
@@ -571,25 +575,16 @@ async def chat(request: ChatRequest):
 
 Keep responses concise but meaningful. Focus on practical, actionable advice specific to their situation."""
 		
-		# Call Gemini API
-		genai.configure(api_key=getenv("GEMINI_API_KEY"))
-		model = genai.GenerativeModel("gemini-1.5-flash")
-		
-		full_prompt = f"""User Profile:
+		user_prompt = f"""User Profile:
 {context_str}
 
 User Message: {user_message}
 
 Respond as a supportive career and startup mentor. Keep your response focused, helpful, and encouraging."""
 		
-		response = model.generate_content(
-			full_prompt,
-			system_instruction=mentor_system_prompt,
-		)
+		mentor_response = generate_text(mentor_system_prompt, user_prompt)
 		
-		mentor_response = response.text.strip()
-		
-		logger.info(f"✅ Chat response generated ({len(mentor_response)} chars)")
+		logger.info(f"Chat response generated ({len(mentor_response)} chars)")
 		
 		processing_time = int((time.time() - start_time) * 1000)
 		
@@ -610,7 +605,7 @@ Respond as a supportive career and startup mentor. Keep your response focused, h
 	except HTTPException:
 		raise
 	except Exception as e:
-		logger.error(f"❌ Chat error: {str(e)}", exc_info=True)
+		logger.error(f"Chat error: {str(e)}", exc_info=True)
 		processing_time = int((time.time() - start_time) * 1000)
 		
 		return _create_response(
@@ -631,7 +626,7 @@ async def get_session():
 	Returns: User profile, track, all stored outputs
 	"""
 	try:
-		logger.info("📋 Session data requested")
+		logger.info("Session data requested")
 		
 		profile = session.user_profile.get_all()
 		career_history = session.get_career_history()
@@ -653,7 +648,7 @@ async def get_session():
 		)
 
 	except Exception as e:
-		logger.error(f"❌ Session retrieval error: {str(e)}", exc_info=True)
+		logger.error(f"Session retrieval error: {str(e)}", exc_info=True)
 		return _create_response(
 			success=False,
 			data={"error": str(e)},
@@ -669,7 +664,7 @@ async def download_document(document_type: str):
 	Supported: cv, roadmap, financial_model, pitch
 	"""
 	try:
-		logger.info(f"📥 Download requested for: {document_type}")
+		logger.info(f"Download requested for: {document_type}")
 		
 		session_data = session.serialize()
 		
@@ -693,7 +688,7 @@ async def download_document(document_type: str):
 			logger.warning(f"Invalid document_type: {document_type}")
 			raise HTTPException(status_code=400, detail=f"Unknown document type: {document_type}")
 		
-		logger.info(f"✅ Document prepared: {filename}")
+		logger.info(f"Document prepared: {filename}")
 		
 		# For now, return JSON. In production, you'd generate actual PDFs
 		return {
@@ -705,7 +700,7 @@ async def download_document(document_type: str):
 	except HTTPException:
 		raise
 	except Exception as e:
-		logger.error(f"❌ Download error: {str(e)}", exc_info=True)
+		logger.error(f"Download error: {str(e)}", exc_info=True)
 		return _create_response(
 			success=False,
 			data={"error": str(e)},

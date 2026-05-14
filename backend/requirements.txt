@@ -1,9 +1,9 @@
 fastapi
 uvicorn
-google-generativeai
+openai
 python-dotenv
 langchain
-langchain-google-genai
+langchain-text-splitters
 langchain-community
 chromadb
 crewai

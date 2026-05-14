@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -21,36 +21,8 @@ SYSTEM_PROMPT = (
 	"- call_to_action: what do you want from investor?\n"
 	"- pitch_slide_order: optimal order for pitch deck"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def write_investor_pitch(startup_data: dict, financial_model: dict, rag_context: str) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		startup_payload = {
 			"name": startup_data.get("name") or startup_data.get("startup_idea"),
 			"idea": startup_data.get("idea") or startup_data.get("startup_idea"),
@@ -66,8 +38,7 @@ def write_investor_pitch(startup_data: dict, financial_model: dict, rag_context:
 			f"Successful pitch context:\n{rag_context}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT, pitch_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT, pitch_prompt)
 
 		output = {
 			"title": result.get("title", ""),

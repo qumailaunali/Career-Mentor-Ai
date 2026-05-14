@@ -69,6 +69,34 @@ export default function ResultCard({ track, sectionKey, isVisible, data, loading
 
   const cardMeta = map[track][sectionKey];
 
+  const normalizeQuestions = (questions) => {
+    if (Array.isArray(questions)) {
+      return questions;
+    }
+
+    if (questions && typeof questions === 'object') {
+      return Object.values(questions);
+    }
+
+    if (typeof questions === 'string' && questions.trim()) {
+      return [questions];
+    }
+
+    return [];
+  };
+
+  const renderQuestionText = (question) => {
+    if (typeof question === 'string') {
+      return question;
+    }
+
+    if (question && typeof question === 'object') {
+      return question.question || question.text || question.value || JSON.stringify(question);
+    }
+
+    return String(question || '');
+  };
+
   const handleDownloadCv = () => {
     if (!data?.cv_text) return;
     const blob = new Blob([data.cv_text], { type: 'text/markdown;charset=utf-8' });
@@ -110,9 +138,9 @@ export default function ResultCard({ track, sectionKey, isVisible, data, loading
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-sky-300/80">Questions</p>
               <div className="mt-3 space-y-3">
-                {(data?.questions || []).map((question, index) => (
-                  <div key={question} className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-                    <p className="font-medium text-white">Q{index + 1}. {question}</p>
+                {normalizeQuestions(data?.questions).map((question, index) => (
+                  <div key={index} className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+                    <p className="font-medium text-white">Q{index + 1}. {renderQuestionText(question)}</p>
                   </div>
                 ))}
               </div>
@@ -187,13 +215,25 @@ export default function ResultCard({ track, sectionKey, isVisible, data, loading
               {['phase_1_30_days', 'phase_2_60_days', 'phase_3_90_days'].map((phaseKey) => (
                 <div key={phaseKey} className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
                   <p className="text-xs uppercase tracking-[0.2em] text-sky-300/80">{phaseKey.replaceAll('_', ' ')}</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{data?.[phaseKey]?.goals || data?.[phaseKey]?.tasks || 'Roadmap details loading.'}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{(() => {
+                    const v = data?.[phaseKey]?.goals || data?.[phaseKey]?.tasks;
+                    if (v == null) return 'Roadmap details loading.';
+                    if (Array.isArray(v)) return v.join(' • ');
+                    if (typeof v === 'object') return JSON.stringify(v);
+                    return String(v);
+                  })()}</p>
                 </div>
               ))}
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
               <p className="text-xs uppercase tracking-[0.2em] text-sky-300/80">Weekly Focus</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">{Array.isArray(data?.weekly_focus) ? data.weekly_focus.join(' • ') : data?.weekly_focus}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">{(() => {
+                const wf = data?.weekly_focus;
+                if (wf == null) return 'Pending';
+                if (Array.isArray(wf)) return wf.join(' • ');
+                if (typeof wf === 'object') return JSON.stringify(wf);
+                return String(wf);
+              })()}</p>
             </div>
           </div>
         )}
@@ -294,10 +334,26 @@ export default function ResultCard({ track, sectionKey, isVisible, data, loading
 }
 
 function Metric({ label, value }) {
+  const renderValue = (v) => {
+    if (v === null || v === undefined) return 'Pending';
+    if (Array.isArray(v)) return v.join(' • ');
+    if (typeof v === 'object') {
+      try {
+        // Prefer simple formats for common shapes
+        if (v.name) return v.name;
+        if (v.value) return String(v.value);
+        return JSON.stringify(v);
+      } catch (e) {
+        return String(v);
+      }
+    }
+    return String(v);
+  };
+
   return (
     <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
       <p className="text-xs uppercase tracking-[0.2em] text-sky-300/80">{label}</p>
-      <p className="mt-2 text-sm leading-6 text-white">{value ?? 'Pending'}</p>
+      <p className="mt-2 text-sm leading-6 text-white">{renderValue(value)}</p>
     </div>
   );
 }
@@ -308,12 +364,24 @@ function BulletedBlock({ title, items }) {
     <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
       <p className="text-xs uppercase tracking-[0.2em] text-sky-300/80">{title}</p>
       <ul className="mt-3 space-y-2 text-slate-300">
-        {items.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span className="mt-1 h-2 w-2 rounded-full bg-sky-300" />
-            <span>{item}</span>
-          </li>
-        ))}
+        {items.map((item, idx) => {
+          const isObj = item && typeof item === 'object';
+          const key = isObj ? (item.id || item.name || `item-${idx}`) : String(item);
+          const label = isObj ? (item.name || item.title || JSON.stringify(item)) : String(item);
+          const description = isObj && item.description ? item.description : null;
+
+          return (
+            <li key={key} className="flex gap-2 flex-col">
+              <div className="flex items-start gap-2">
+                <span className="mt-1 h-2 w-2 rounded-full bg-sky-300" />
+                <span className="font-medium text-white">{label}</span>
+              </div>
+              {description && (
+                <div className="ml-5 mt-1 text-sm text-slate-300">{description}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

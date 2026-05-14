@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -22,36 +22,8 @@ SYSTEM_PROMPT = (
 	"- first_customer_week: estimated week to land first paying customer\n"
 	"- go_live_checklist: final checklist before launching"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def generate_startup_roadmap(startup_data: dict, financial_model: dict, timeline_weeks: int = 12) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		startup_payload = {
 			"name": startup_data.get("name") or startup_data.get("startup_idea"),
 			"idea": startup_data.get("idea") or startup_data.get("startup_idea"),
@@ -67,8 +39,7 @@ def generate_startup_roadmap(startup_data: dict, financial_model: dict, timeline
 			f"Financial model:\n{json.dumps(financial_model, ensure_ascii=False)}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT.format(timeline_weeks=timeline_weeks), roadmap_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT.format(timeline_weeks=timeline_weeks), roadmap_prompt)
 
 		output = {
 			"total_weeks": result.get("total_weeks", timeline_weeks),

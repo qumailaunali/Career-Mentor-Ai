@@ -117,6 +117,16 @@ export default function App() {
         timersRef.current.push(timer);
       });
 
+      // Safety fallback: if for some reason the scheduled timers do not run
+      // (e.g. an unexpected render error), ensure the UI doesn't stay stuck
+      // in the loading state indefinitely.
+      const fallbackTimeout = setTimeout(() => {
+        setAnalysisComplete(true);
+        setLoading(false);
+        logger.warn('Fallback: forcing analysis to complete after timeout');
+      }, 650 * (sections.length + 1) + 5000);
+      timersRef.current.push(fallbackTimeout);
+
       setChatMessages((current) => [
         ...current,
         {

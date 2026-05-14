@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -17,36 +17,8 @@ SYSTEM_PROMPT = (
 	"- revenue_potential: estimated monthly revenue at scale\n"
 	"- market_readiness: is Pakistan market ready? yes/no with reason"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def research_market(startup_idea: dict, rag_context: str) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		idea_payload = {
 			"idea": startup_idea.get("idea"),
 			"target_users": startup_idea.get("target_users"),
@@ -60,8 +32,7 @@ def research_market(startup_idea: dict, rag_context: str) -> dict:
 			f"Pakistan market context:\n{rag_context}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT, user_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT, user_prompt)
 
 		output = {
 			"market_size_estimate": result.get("market_size_estimate", ""),

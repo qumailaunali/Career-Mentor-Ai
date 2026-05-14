@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 from backend.memory_system import session
 
@@ -15,36 +15,8 @@ SYSTEM_PROMPT = (
 	"- difficulty_level: easy/medium/hard\n"
 	"- key_skills_tested: list of skills being tested"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def conduct_mock_interview(user_profile: dict, cv_data: dict, rag_context: str = "") -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		target_role = user_profile.get("target_role", "the role")
 		system_prompt = SYSTEM_PROMPT.format(target_role=target_role)
 
@@ -65,8 +37,7 @@ def conduct_mock_interview(user_profile: dict, cv_data: dict, rag_context: str =
 			f"Pakistan job market context:\n{rag_context}"
 		)
 
-		response = model.generate_content([system_prompt, user_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(system_prompt, user_prompt)
 
 		output = {
 			"questions": result.get("questions", []),

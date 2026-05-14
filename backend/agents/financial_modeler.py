@@ -1,6 +1,6 @@
 import json
 
-import google.generativeai as genai
+from backend.ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (
@@ -18,36 +18,8 @@ SYSTEM_PROMPT = (
 	"- profitability_timeline: when becomes profitable?\n"
 	"- key_assumptions: list of assumptions made in the model"
 )
-
-
-def _extract_json(text):
-	if not text:
-		raise ValueError("Empty response from Gemini.")
-	cleaned = text.strip()
-	if cleaned.startswith("```"):
-		cleaned = cleaned.strip("`")
-		if cleaned.lower().startswith("json"):
-			cleaned = cleaned[4:].strip()
-	start = cleaned.find("{")
-	end = cleaned.rfind("}")
-	if start == -1 or end == -1 or end < start:
-		raise ValueError("No JSON object found in Gemini response.")
-	return json.loads(cleaned[start : end + 1])
-
-
 def model_startup_finances(startup_idea: dict, market_research: dict, rag_context: str) -> dict:
 	try:
-		from dotenv import load_dotenv
-		import os
-
-		load_dotenv()
-		api_key = os.getenv("GEMINI_API_KEY")
-		if not api_key:
-			raise EnvironmentError("GEMINI_API_KEY is missing.")
-
-		genai.configure(api_key=api_key)
-		model = genai.GenerativeModel("gemini-1.5-flash")
-
 		startup_payload = {
 			"idea": startup_idea.get("idea") or startup_idea.get("startup_idea"),
 			"target_users": startup_idea.get("target_users"),
@@ -63,8 +35,7 @@ def model_startup_finances(startup_idea: dict, market_research: dict, rag_contex
 			f"Pakistan startup cost context:\n{rag_context}"
 		)
 
-		response = model.generate_content([SYSTEM_PROMPT, financial_prompt])
-		result = _extract_json(getattr(response, "text", ""))
+		result = generate_json(SYSTEM_PROMPT, financial_prompt)
 
 		output = {
 			"startup_costs_breakdown": result.get("startup_costs_breakdown", {}),
