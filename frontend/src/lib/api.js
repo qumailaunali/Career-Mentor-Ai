@@ -1,6 +1,8 @@
 import { logger } from './logger';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+// Detect if running on Vercel (production) or localhost (development)
+const isProduction = typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+const API_BASE_URL = isProduction ? '/_/backend' : (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000');
 const REQUEST_TIMEOUT = 5 * 60 * 1000; // 5 minutes max
 
 /**

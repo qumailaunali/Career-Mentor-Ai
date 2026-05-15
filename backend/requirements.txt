@@ -1,5 +1,5 @@
 fastapi
-uvicorn
+uvicorn[standard]
 openai
 python-dotenv
 langchain
@@ -8,4 +8,6 @@ langchain-community
 chromadb
 crewai
 pydantic
-cors
+python-multipart
+httpx
+requests
