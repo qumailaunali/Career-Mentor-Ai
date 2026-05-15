@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "buildCommand": "npm install && cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "installCommand": "npm install && cd frontend && npm install",
+  "framework": "vite",
+  "env": {
+    "OPENROUTER_API_KEY": "@openrouter_api_key",
+    "OPENROUTER_CHAT_MODEL": "openai/gpt-4o-mini",
+    "OPENROUTER_EMBEDDING_MODEL": "openai/text-embedding-3-small",
+    "API_HOST": "0.0.0.0",
+    "API_PORT": "3000"
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/api.py",
+      "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"]
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/dist/index.html"
+    }
+  ],
+  "functions": {
+    "backend/api.py": {
+      "runtime": "python3.11",
+      "maxDuration": 300,
+      "memory": 3008
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/backend/api.py?path=:path*"
+    }
+  ]
+}
