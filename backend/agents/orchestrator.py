@@ -2,9 +2,9 @@ import hashlib
 import json
 import time
 
-from backend.ai_utils import generate_json
+from ai_utils import generate_json
 
-from backend.memory_system import session
+from memory_system import session
 
 
 SYSTEM_PROMPT = (

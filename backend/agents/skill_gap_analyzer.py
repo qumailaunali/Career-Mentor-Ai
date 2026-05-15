@@ -1,6 +1,6 @@
 import json
 
-from backend.ai_utils import generate_json
+from ai_utils import generate_json
 
 
 SYSTEM_PROMPT = (

@@ -12,3 +12,8 @@ if OPENROUTER_API_KEY:
     print("CareerAI initialized successfully with OpenRouter.")
 else:
     raise EnvironmentError("OPENROUTER_API_KEY is missing.")
+
+# Import and export the FastAPI app for Vercel
+from api import app
+
+__all__ = ["app"]

@@ -8,7 +8,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
 
-from backend.ai_utils import OpenAIEmbeddingsAdapter, generate_text
+from ai_utils import OpenAIEmbeddingsAdapter, generate_text
 
 
 load_dotenv()

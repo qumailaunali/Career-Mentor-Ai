@@ -26,23 +26,23 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from os import getenv
 
-from backend.ai_utils import generate_text
+from ai_utils import generate_text
 
 # Import all agent modules
-from backend.agents.financial_modeler import model_startup_finances
-from backend.agents.idea_validator import validate_startup_idea
-from backend.agents.career_roadmap import generate_career_roadmap
-from backend.agents.cv_builder import build_cv
-from backend.agents.market_researcher import research_market
-from backend.agents.linkedin_optimizer import optimize_linkedin
-from backend.agents.pitch_writer import write_investor_pitch
-from backend.agents.mock_interviewer import conduct_mock_interview
-from backend.agents.startup_roadmap import generate_startup_roadmap
-from backend.agents.skill_gap_analyzer import analyze_skill_gaps
+from agents.financial_modeler import model_startup_finances
+from agents.idea_validator import validate_startup_idea
+from agents.career_roadmap import generate_career_roadmap
+from agents.cv_builder import build_cv
+from agents.market_researcher import research_market
+from agents.linkedin_optimizer import optimize_linkedin
+from agents.pitch_writer import write_investor_pitch
+from agents.mock_interviewer import conduct_mock_interview
+from agents.startup_roadmap import generate_startup_roadmap
+from agents.skill_gap_analyzer import analyze_skill_gaps
 
 # Import core systems
-from backend.memory_system import session
-from backend.rag_system import rag
+from memory_system import session
+from rag_system import rag
 
 # ============================================================================
 # LOGGING SETUP

@@ -147,3 +147,52 @@
 2026-05-16 01:58:17,372 - api - INFO - Chat message received: hi...
 2026-05-16 01:58:21,374 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
 2026-05-16 01:58:22,192 - api - INFO - Chat response generated (261 chars)
+2026-05-16 02:15:53,925 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:15:53,928 - api - INFO - Environment variables loaded
+2026-05-16 02:15:53,928 - api - INFO - OpenRouter API key detected
+2026-05-16 02:15:53,928 - api - INFO - SessionMemory initialized
+2026-05-16 02:15:53,929 - api - INFO - RAG system initialized
+2026-05-16 02:15:53,930 - api - INFO - CareerAI API Ready!
+2026-05-16 02:15:53,930 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:16:12,960 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:16:12,966 - api - INFO - Environment variables loaded
+2026-05-16 02:16:12,972 - api - INFO - OpenRouter API key detected
+2026-05-16 02:16:12,973 - api - INFO - SessionMemory initialized
+2026-05-16 02:16:12,975 - api - INFO - RAG system initialized
+2026-05-16 02:16:12,975 - api - INFO - CareerAI API Ready!
+2026-05-16 02:16:12,976 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:16:28,529 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:16:28,532 - api - INFO - Environment variables loaded
+2026-05-16 02:16:28,533 - api - INFO - OpenRouter API key detected
+2026-05-16 02:16:28,533 - api - INFO - SessionMemory initialized
+2026-05-16 02:16:28,533 - api - INFO - RAG system initialized
+2026-05-16 02:16:28,533 - api - INFO - CareerAI API Ready!
+2026-05-16 02:16:28,534 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:16:50,037 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:16:50,041 - api - INFO - Environment variables loaded
+2026-05-16 02:16:50,041 - api - INFO - OpenRouter API key detected
+2026-05-16 02:16:50,043 - api - INFO - SessionMemory initialized
+2026-05-16 02:16:50,043 - api - INFO - RAG system initialized
+2026-05-16 02:16:50,043 - api - INFO - CareerAI API Ready!
+2026-05-16 02:16:50,044 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:17:08,322 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:17:08,327 - api - INFO - Environment variables loaded
+2026-05-16 02:17:08,328 - api - INFO - OpenRouter API key detected
+2026-05-16 02:17:08,329 - api - INFO - SessionMemory initialized
+2026-05-16 02:17:08,330 - api - INFO - RAG system initialized
+2026-05-16 02:17:08,331 - api - INFO - CareerAI API Ready!
+2026-05-16 02:17:08,331 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:17:27,641 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:17:27,644 - api - INFO - Environment variables loaded
+2026-05-16 02:17:27,644 - api - INFO - OpenRouter API key detected
+2026-05-16 02:17:27,646 - api - INFO - SessionMemory initialized
+2026-05-16 02:17:27,646 - api - INFO - RAG system initialized
+2026-05-16 02:17:27,647 - api - INFO - CareerAI API Ready!
+2026-05-16 02:17:27,647 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 02:18:11,373 - api - INFO - CareerAI API Starting Up...
+2026-05-16 02:18:11,376 - api - INFO - Environment variables loaded
+2026-05-16 02:18:11,376 - api - INFO - OpenRouter API key detected
+2026-05-16 02:18:11,377 - api - INFO - SessionMemory initialized
+2026-05-16 02:18:11,377 - api - INFO - RAG system initialized
+2026-05-16 02:18:11,379 - api - INFO - CareerAI API Ready!
+2026-05-16 02:18:11,380 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
