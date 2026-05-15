@@ -1,6 +1,6 @@
 """
 CareerAI Backend API - Full Integration
-Integrates all agents, RAG, memory, and OpenAI for comprehensive AI mentorship
+Integrates all agents, RAG, memory, and OpenRouter for comprehensive AI mentorship
 """
 
 import time
@@ -9,6 +9,11 @@ import json
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+	sys.path.insert(0, str(PROJECT_ROOT))
 
 # Load environment variables first, before other imports
 from dotenv import load_dotenv
@@ -94,14 +99,14 @@ async def startup_event():
 	try:
 		# Load environment variables
 		load_dotenv(dotenv_path=env_path)
-		openai_api_key = getenv("OPENAI_API_KEY")
-		if not openai_api_key:
-			raise EnvironmentError("OPENAI_API_KEY not found in .env file")
+		openrouter_api_key = getenv("OPENROUTER_API_KEY")
+		if not openrouter_api_key:
+			raise EnvironmentError("OPENROUTER_API_KEY not found in .env file")
 		
 		logger.info("Environment variables loaded")
 		
-		# OpenAI client is initialized lazily inside the helper
-		logger.info("OpenAI API key detected")
+		# OpenRouter client is initialized lazily inside the helper
+		logger.info("OpenRouter API key detected")
 		
 		# Initialize SessionMemory
 		logger.info("SessionMemory initialized")
@@ -666,7 +671,7 @@ async def download_document(document_type: str):
 	try:
 		logger.info(f"Download requested for: {document_type}")
 		
-		session_data = session.serialize()
+		session_data = json.loads(session.serialize())
 		
 		if document_type == "cv":
 			cv_data = session_data.get("career_outputs", {}).get("cv_builder", {})

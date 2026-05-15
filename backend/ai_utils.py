@@ -12,15 +12,18 @@ load_dotenv(dotenv_path=ENV_PATH, override=False)
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_CHAT_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-DEFAULT_EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+DEFAULT_CHAT_MODEL = os.getenv("OPENROUTER_CHAT_MODEL", "openai/gpt-4o-mini")
+DEFAULT_EMBEDDING_MODEL = os.getenv("OPENROUTER_EMBEDDING_MODEL", "openai/text-embedding-3-small")
 
 
 def get_openai_client() -> OpenAI:
-	api_key = os.getenv("OPENAI_API_KEY")
+	api_key = os.getenv("OPENROUTER_API_KEY")
 	if not api_key:
-		raise EnvironmentError("OPENAI_API_KEY is missing. Add it to backend/.env")
-	return OpenAI(api_key=api_key)
+		raise EnvironmentError("OPENROUTER_API_KEY is missing. Add it to backend/.env")
+	return OpenAI(
+		api_key=api_key,
+		base_url="https://openrouter.ai/api/v1"
+	)
 
 
 def _strip_code_fences(text: str) -> str:
@@ -66,6 +69,7 @@ class OpenAIEmbeddingsAdapter:
 	def __init__(self, model: str | None = None):
 		self.model = model or DEFAULT_EMBEDDING_MODEL
 		self.client = get_openai_client()
+		logger.info(f"Embeddings adapter initialized with model: {self.model}")
 
 	def embed_documents(self, texts):
 		response = self.client.embeddings.create(model=self.model, input=list(texts))

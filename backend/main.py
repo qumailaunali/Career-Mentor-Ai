@@ -6,9 +6,9 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-if OPENAI_API_KEY:
-    print("CareerAI initialized successfully with OpenAI.")
+if OPENROUTER_API_KEY:
+    print("CareerAI initialized successfully with OpenRouter.")
 else:
-    raise EnvironmentError("OPENAI_API_KEY is missing.")
+    raise EnvironmentError("OPENROUTER_API_KEY is missing.")

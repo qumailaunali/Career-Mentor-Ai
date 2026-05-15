@@ -14,9 +14,9 @@ if not exist .env (
     echo ERROR: .env file not found!
     echo.
     echo Please create backend/.env with:
-    echo   OPENAI_API_KEY=your_api_key_here
+    echo   OPENROUTER_API_KEY=your_api_key_here
     echo.
-    echo Get your API key from: https://platform.openai.com/api-keys
+    echo Get your API key from: https://openrouter.ai/keys
     pause
     exit /b 1
 )

@@ -1,0 +1,90 @@
+2026-05-15 01:58:25,420 - api - INFO - CareerAI API Starting Up...
+2026-05-15 01:58:25,422 - api - INFO - Environment variables loaded
+2026-05-15 01:58:25,422 - api - INFO - OpenAI API key detected
+2026-05-15 01:58:25,423 - api - INFO - SessionMemory initialized
+2026-05-15 01:58:25,424 - api - INFO - RAG system initialized
+2026-05-15 01:58:25,424 - api - INFO - CareerAI API Ready!
+2026-05-15 01:58:25,426 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-15 01:58:38,875 - api - INFO - CareerAI API Starting Up...
+2026-05-15 01:58:38,878 - api - INFO - Environment variables loaded
+2026-05-15 01:58:38,879 - api - INFO - OpenAI API key detected
+2026-05-15 01:58:38,879 - api - INFO - SessionMemory initialized
+2026-05-15 01:58:38,880 - api - INFO - RAG system initialized
+2026-05-15 01:58:38,881 - api - INFO - CareerAI API Ready!
+2026-05-15 01:58:38,882 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-15 02:00:15,173 - api - INFO - CareerAI API Starting Up...
+2026-05-15 02:00:15,174 - api - INFO - Environment variables loaded
+2026-05-15 02:00:15,177 - api - INFO - OpenAI API key detected
+2026-05-15 02:00:15,178 - api - INFO - SessionMemory initialized
+2026-05-15 02:00:15,178 - api - INFO - RAG system initialized
+2026-05-15 02:00:15,179 - api - INFO - CareerAI API Ready!
+2026-05-15 02:00:15,179 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-15 02:01:19,677 - api - INFO - CareerAI API Starting Up...
+2026-05-15 02:01:19,678 - api - INFO - Environment variables loaded
+2026-05-15 02:01:19,679 - api - INFO - OpenAI API key detected
+2026-05-15 02:01:19,679 - api - INFO - SessionMemory initialized
+2026-05-15 02:01:19,680 - api - INFO - RAG system initialized
+2026-05-15 02:01:19,680 - api - INFO - CareerAI API Ready!
+2026-05-15 02:01:19,680 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 01:48:21,312 - api - INFO - CareerAI API Starting Up...
+2026-05-16 01:48:21,315 - api - INFO - Environment variables loaded
+2026-05-16 01:48:21,315 - api - INFO - OpenRouter API key detected
+2026-05-16 01:48:21,316 - api - INFO - SessionMemory initialized
+2026-05-16 01:48:21,317 - api - INFO - RAG system initialized
+2026-05-16 01:48:21,318 - api - INFO - CareerAI API Ready!
+2026-05-16 01:48:21,318 - api - INFO - Endpoints available: /analyze-career, /analyze-startup, /chat, /session, /health
+2026-05-16 01:48:24,667 - api - INFO - OPTIONS /analyze-career
+2026-05-16 01:48:24,962 - api - INFO - POST /analyze-career
+2026-05-16 01:48:24,967 - api - INFO - Career analysis requested for Qumail
+2026-05-16 01:48:24,969 - api - INFO - Starting career pipeline for Qumail
+2026-05-16 01:48:24,969 - api - INFO - Running CV Builder agent
+2026-05-16 01:48:24,997 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-16 01:48:25,517 - api - INFO - Calling CV Builder agent
+2026-05-16 01:48:27,248 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:48:38,555 - api - INFO - CV Builder agent completed successfully
+2026-05-16 01:48:38,556 - api - INFO - Running Mock Interviewer agent
+2026-05-16 01:48:38,797 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-16 01:48:39,389 - api - INFO - Calling Mock Interviewer agent
+2026-05-16 01:48:45,156 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:48:47,439 - api - INFO - Mock Interviewer agent completed successfully
+2026-05-16 01:48:47,441 - api - INFO - Running Skill Gap Analyzer agent
+2026-05-16 01:48:47,564 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-16 01:48:48,153 - api - INFO - Calling Skill Gap Analyzer agent
+2026-05-16 01:48:49,785 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:48:58,427 - api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-16 01:48:58,428 - api - INFO - Running Career Roadmap agent
+2026-05-16 01:48:58,543 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-16 01:48:59,829 - api - INFO - Calling Career Roadmap agent
+2026-05-16 01:49:01,251 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:49:11,247 - api - INFO - Career Roadmap agent completed successfully
+2026-05-16 01:49:11,248 - api - INFO - Running LinkedIn Optimizer agent
+2026-05-16 01:49:11,449 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-05-16 01:49:12,139 - api - INFO - Calling LinkedIn Optimizer agent
+2026-05-16 01:49:15,098 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:49:19,701 - api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-16 01:49:19,702 - api - INFO - Career pipeline completed successfully
+2026-05-16 01:51:40,888 - api - INFO - OPTIONS /analyze-career
+2026-05-16 01:51:40,911 - api - INFO - POST /analyze-career
+2026-05-16 01:51:40,914 - api - INFO - Career analysis requested for Qumail
+2026-05-16 01:51:40,916 - api - INFO - Starting career pipeline for Qumail
+2026-05-16 01:51:40,916 - api - INFO - Running CV Builder agent
+2026-05-16 01:51:40,917 - api - INFO - Calling CV Builder agent
+2026-05-16 01:51:44,680 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:51:49,776 - api - INFO - CV Builder agent completed successfully
+2026-05-16 01:51:49,776 - api - INFO - Running Mock Interviewer agent
+2026-05-16 01:51:49,777 - api - INFO - Calling Mock Interviewer agent
+2026-05-16 01:51:52,639 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:51:55,202 - api - INFO - Mock Interviewer agent completed successfully
+2026-05-16 01:51:55,203 - api - INFO - Running Skill Gap Analyzer agent
+2026-05-16 01:51:55,204 - api - INFO - Calling Skill Gap Analyzer agent
+2026-05-16 01:51:57,559 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:52:03,375 - api - INFO - Skill Gap Analyzer agent completed successfully
+2026-05-16 01:52:03,376 - api - INFO - Running Career Roadmap agent
+2026-05-16 01:52:03,376 - api - INFO - Calling Career Roadmap agent
+2026-05-16 01:52:10,258 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:52:42,208 - api - INFO - Career Roadmap agent completed successfully
+2026-05-16 01:52:42,209 - api - INFO - Running LinkedIn Optimizer agent
+2026-05-16 01:52:42,210 - api - INFO - Calling LinkedIn Optimizer agent
+2026-05-16 01:52:45,308 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-16 01:52:49,996 - api - INFO - LinkedIn Optimizer agent completed successfully
+2026-05-16 01:52:49,999 - api - INFO - Career pipeline completed successfully
